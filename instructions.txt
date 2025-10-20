@@ -1,0 +1,95 @@
+=> Lista os containers em execução
+docker ps
+docker ps -a          # mostra inclusive os containers interrompidos
+
+
+=> Lista as imagens disponíveis
+docker image ls
+
+
+=> Faz a build passando o nome do Dockerfile
+docker build -t api -f NomeDoDockerfile .
+
+
+=> Faz a build usando o Dockerfile padrão
+docker build -t api .
+
+
+=> Inicia um container a partir de uma imagem Docker (-p serve para mapear portas do container para a máquina host | host:container)
+docker run -p 3333:3333 api
+
+
+=> Inicia em background liberando o terminal
+docker run -p 3333:3333 -d api
+
+
+=> Visualizando logs e histórico (o id é o container ID)
+docker logs <container_id>
+docker history api
+
+
+=> Estados do container
+docker pause <container_id>
+docker unpause <container_id>
+docker stop <container_id>
+docker start <container_id>
+docker restart <container_id>
+
+
+=> Removendo container e imagem
+docker rm <container_id>
+docker rm -f <container_id>    # Remove forçado
+docker rmi <imagem_id>
+
+
+=> Tag para versionar imagens
+docker build -t api:v1 .
+
+
+======== O container é EFÊMERO, os arquivos não ficam salvos ao recriar ========
+
+=> Acessando diretório de trabalho (WORKDIR)
+docker exec -it <container_id> sh
+
+
+=> Listando arquivos do diretório de trabalho (WORKDIR)
+ls
+
+
+=> Saindo do diretório de trabalho (WORKDIR)
+exit
+
+
+=> Informações detalhadas do container
+docker container inspect <container_id>
+
+
+=> Cria um volume
+docker volume create api-volume
+
+
+=> Lista os volumes
+docker volume ls
+
+
+=> Informações detalhadas do volume
+docker volume inspect api-volume
+
+
+=> Criando o container usando volume
+docker run -v api-volume:/usr/src/app -p 3333:3333 -d api
+
+
+=> Remove todos os containers parados
+docker container prune
+
+
+=> Remove um volume específico
+docker volume rm api-volume
+
+
+=> Criando container do PostgreSQL 
+docker run --name db-postgres  -e POSTGRES_USER=postgres  -e POSTGRES_PASSWORD=masterkey  -p 5432:5432 -v pgdata:/bitnami/postgresql  -d bitnami/postgresql:latest
+
+=> Executa o docker-compose
+docker-compose up -d
